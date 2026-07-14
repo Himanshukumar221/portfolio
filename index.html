@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Himanshu Kumar | Portfolio</title>
+    <!-- Google Fonts & Professional Vector Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg-base: #030712;
+            --bg-surface: rgba(17, 24, 39, 0.7);
+            --bg-card: rgba(31, 41, 55, 0.45);
+            --primary: #06b6d4; /* Vibrant Tech Cyan */
+            --primary-glow: rgba(6, 182, 212, 0.15);
+            --accent: #a855f7; /* Cyber Purple */
+            --accent-glow: rgba(168, 85, 247, 0.15);
+            --text-main: #f9fafb;
+            --text-muted: #9ca3af;
+            --border: rgba(255, 255, 255, 0.08);
+            --font-sans: 'Plus Jakarta Sans', sans-serif;
+            --font-mono: 'Space Grotesk', sans-serif;
+            --ease-3d: cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            background-color: var(--bg-base);
+        }
+
+        body {
+            color: var(--text-main);
+            font-family: var(--font-sans);
+            overflow-x: hidden;
+            background-color: var(--bg-base);
+            perspective: 1200px;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-base);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1f2937;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--primary);
+        }
+
+        /* Ambient Particle Engine Canvas Overlay */
+        #bg-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* Fixed Navigation Layout */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 8%;
+            background: rgba(3, 7, 18, 0.4);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            z-index: 1000;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .logo {
+            font-family: var(--font-mono);
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: -1px;
+        }
+
+        .logo span {
+            color: var(--primary);
+            text-shadow: 0 0 10px var(--primary-glow);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2.5rem;
+        }
+
+        nav a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 500;
+            font-family: var(--font-mono);
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        nav a:hover, nav a.active {
+            color: var(--text-main);
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover::after, nav a.active::after {
+            width: 100%;
+        }
+
+        /* Structural Page Sections Layout */
+        section {
+            padding: 8rem 8% 6rem;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+        }
+
+        .section-header {
+            margin-bottom: 4rem;
+        }
+
+        .section-tag {
+            font-family: var(--font-mono);
+            color: var(--primary);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            background: linear-gradient(to right, var(--text-main), var(--text-muted));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Hero Section Grid */
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .pre-title {
+            font-family: var(--font-mono);
+            color: var(--accent);
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .main-name {
+            font-size: 4.5rem;
+            font-weight: 800;
+            line-height: 1.05;
+            letter-spacing: -2px;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, #ffffff 30%, #a3e635 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .dynamic-title-container {
+            font-size: 2rem;
+            font-weight: 600;
+            color: var(--text-main);
+            margin-bottom: 1.5rem;
+            font-family: var(--font-mono);
+        }
+
+        .dynamic-title-container span {
+            color: var(--primary);
+            border-right: 3px solid var(--primary);
+            animation: blink 0.75s step-end infinite;
+            padding-right: 4px;
+        }
+
+        .hero-desc {
+            color: var(--text-muted);
+            font-size: 1.15rem;
+            max-width: 600px;
+            margin-bottom: 3rem;
+            line-height: 1.7;
+        }
+
+        .action-row {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        .btn-3d {
+            position: relative;
+            padding: 1rem 2.5rem;
+            font-family: var(--font-mono);
+            font-weight: 600;
+            font-size: 0.95rem;
+            text-decoration: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            transform-style: preserve-3d;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: var(--bg-base);
+            box-shadow: 0 4px 20px rgba(6, 182, 212, 0.25);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px) translateZ(10px);
+            box-shadow: 0 12px 30px rgba(6, 182, 212, 0.4);
+        }
+
+        .btn-secondary {
+            border: 1px solid var(--border);
+            color: var(--text-main);
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(5px);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.07);
+            transform: translateY(-2px);
+        }
+
+        /* 3D Photo Component Showcase Box */
+        .photo-wrapper {
+            position: relative;
+            width: 340px;
+            height: 420px;
+            margin: 0 auto;
+            transform-style: preserve-3d;
+            transition: transform 0.1s ease;
+        }
+
+        .photo-frame {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: linear-gradient(135deg, rgba(6, 182, 212, 0.1), rgba(168, 85, 247, 0.1));
+            padding: 1rem;
+            transform: translateZ(20px);
+            box-shadow: 0 30px 50px rgba(0,0,0,0.6);
+            overflow: hidden;
+        }
+
+        .photo-inner {
+            width: 100%;
+            height: 100%;
+            border-radius: 10px;
+            background-color: #111827;
+            /* DUMMY HOOK: Change 'avatar-placeholder.png' to your actual image file or web link */
+            background-image: url('himanshu.jpeg'); 
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .photo-inner::before {
+            content: '\f007';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            font-size: 4rem;
+            color: rgba(255, 255, 255, 0.04);
+            position: absolute;
+            z-index: 1;
+        }
+
+        .photo-glow {
+            position: absolute;
+            top: -10%; left: -10%; width: 120%; height: 120%;
+            background: radial-gradient(circle, var(--primary-glow) 0%, transparent 70%);
+            transform: translateZ(-10px);
+            pointer-events: none;
+        }
+
+        /* About Grid Layout System */
+        .about-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+        }
+
+        .about-bio {
+            font-size: 1.15rem;
+            color: var(--text-muted);
+            line-height: 1.8;
+        }
+
+        .matrix-timeline {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .timeline-item {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 2rem;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: border-color 0.3s;
+        }
+
+        .timeline-item:hover {
+            border-color: var(--accent);
+        }
+
+        .timeline-item h4 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-main);
+        }
+
+        .timeline-institution {
+            font-family: var(--font-mono);
+            color: var(--primary);
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+        }
+
+        .coursework-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            margin-top: 1rem;
+        }
+
+        .course-tag {
+            background: rgba(255,255,255,0.04);
+            border: 1px solid var(--border);
+            padding: 0.3rem 0.8rem;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        /* Technical Skills & Project Showcase Flex Blocks */
+        .interactive-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            perspective: 1000px;
+        }
+
+        .card-3d {
+            background: var(--bg-surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 2.5rem 2rem;
+            transform-style: preserve-3d;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+        }
+
+        .card-3d:hover {
+            border-color: rgba(6, 182, 212, 0.4);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .card-icon {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            transform: translateZ(30px);
+            display: inline-block;
+        }
+
+        .card-3d h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            transform: translateZ(25px);
+        }
+
+        .card-3d p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.6;
+            transform: translateZ(15px);
+            margin-bottom: 1.5rem;
+        }
+
+        .skill-list-inline {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            transform: translateZ(20px);
+        }
+
+        .skill-item-row {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 0.95rem;
+        }
+
+        .skill-item-row i {
+            color: var(--accent);
+            font-size: 0.8rem;
+        }
+
+        /* Project Badge styling metadata labels */
+        .project-badge-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: auto;
+            transform: translateZ(20px);
+        }
+
+        .badge {
+            background: rgba(6, 182, 212, 0.08);
+            color: var(--primary);
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            border: 1px solid rgba(6, 182, 212, 0.15);
+        }
+
+        /* Contact Section Styles Overlay */
+        .contact-panel {
+            background: radial-gradient(circle at 0% 0%, rgba(168, 85, 247, 0.05), transparent 50%), var(--bg-surface);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 4rem;
+            text-align: center;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .contact-panel h3 {
+            font-size: 2.2rem;
+            margin-bottom: 1rem;
+        }
+
+        .contact-panel p {
+            color: var(--text-muted);
+            max-width: 500px;
+            margin: 0 auto 3rem;
+            font-size: 1.1rem;
+        }
+
+        .social-matrix {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+        }
+
+        .social-icon-btn {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.02);
+            border: 1px solid var(--border);
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            text-decoration: none;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1), transform 0.3s var(--ease-3d);
+        }
+
+        .social-icon-btn:hover {
+            background: var(--text-main);
+            color: var(--bg-base);
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 10px 25px rgba(255,255,255,0.1);
+        }
+
+        footer {
+            text-align: center;
+            padding: 3rem 2rem;
+            color: var(--text-muted);
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            border-top: 1px solid var(--border);
+            margin-top: 6rem;
+        }
+
+        @keyframes blink { from, to { border-color: transparent } 50% { border-color: var(--primary); } }
+
+        /* Media Queries for Mobile Screens */
+        @media (max-width: 992px) {
+            .hero-grid, .about-layout { grid-template-columns: 1fr; gap: 3rem; }
+            .photo-wrapper { margin-top: 2rem; }
+            .main-name { font-size: 3.5rem; }
+            header { padding: 1.5rem 5%; }
+            nav ul { gap: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Ambient Grid Particles Canvas Canvas context wrapper -->
+    <canvas id="bg-canvas"></canvas>
+
+    <!-- Header Navigation Section -->
+    <header>
+        <div class="logo">HK<span>.dev</span></div>
+        <nav>
+            <ul>
+                <li><a href="#home" class="nav-link active">Home</a></li>
+                <li><a href="#about" class="nav-link">About</a></li>
+                <li><a href="#skills" class="nav-link">Skills</a></li>
+                <li><a href="#projects" class="nav-link">Projects</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Showcase Block Grid Section -->
+    <section id="home">
+        <div class="hero-grid">
+            <div class="hero-left">
+                <span class="pre-title">👋 Welcome to my digital space</span>
+                <h1 class="main-name">Himanshu Kumar</h1>
+                <div class="dynamic-title-container">
+                    I am a <span id="typed-text"></span>
+                </div>
+                <p class="hero-desc">
+                    A growth-driven Computer Science Engineering student specialized in crafting modern, high-speed full-stack applications and elegant user interfaces.
+                </p>
+                <div class="action-row">
+                    <a href="#projects" class="btn-3d btn-primary">Explore Projects</a>
+                    <a href="#contact" class="btn-3d btn-secondary">Get In Touch</a>
+                </div>
+            </div>
+            <div class="hero-right">
+                <!-- 3D Transform Active Photo Frame Wrapper -->
+                <div class="photo-wrapper" id="hero-photo">
+                    <div class="photo-glow"></div>
+                    <div class="photo-frame">
+                        <div class="photo-inner"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Profile Background Academic Timeline Matrix Sections -->
+    <section id="about">
+        <div class="section-header">
+            <span class="section-tag">01 / Profile</span>
+            <h2 class="section-title">Academic & Background Matrix</h2>
+        </div>
+        <div class="about-layout">
+            <div class="about-bio">
+                <p>
+                    I find joy in translating complex software architecture requirements into perfectly functional components. Being deeply engaged in full-stack engineering ecosystems allows me to explore computational paradigms and build performant software structures.
+                </p>
+                <br>
+                <p>
+                    Currently polishing system capabilities, streamlining user journeys, and optimizing query pipelines to deliver reliable production templates.
+                </p>
+            </div>
+            <div class="matrix-timeline">
+                <div class="timeline-item card-tilt">
+                    <h4>Bachelor of Technology (B.Tech)</h4>
+                    <div class="timeline-institution">Gandhi Engineering College, Bhubaneswar</div>
+                    <p style="color: var(--text-muted); font-size: 0.95rem;">
+                        Computer Science & Engineering specialization. Building high-performance algorithms, system architectures, and clean software models.
+                    </p>
+                    <div style="margin-top: 1rem; font-family: var(--font-mono); font-size: 0.85rem; color: var(--accent);">
+                        Expected Graduation: 2027
+                    </div>
+                    <div class="coursework-container">
+                        <span class="course-tag">Data Structures</span>
+                        <span class="course-tag">Algorithms</span>
+                        <span class="course-tag">Object Oriented Java</span>
+                        <span class="course-tag">Database Management</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Technical Ecosystem Grid Display Blocks -->
+    <section id="skills">
+        <div class="section-header">
+            <span class="section-tag">02 / Ecosystem</span>
+            <h2 class="section-title">Technical Expertise</h2>
+        </div>
+        <div class="interactive-grid">
+            <div class="card-3d card-tilt">
+                <div class="card-icon"><i class="fa-brands fa-html5"></i></div>
+                <h3>Frontend Architecture</h3>
+                <p>Crafting crisp, modern responsive user layers using clean semantic markup and flexible alignment mechanics.</p>
+                <div class="skill-list-inline">
+                    <div class="skill-item-row"><i class="fa-solid fa-circle"></i> HTML5 & Semantic Web</div>
+                    <div class="skill-item-row"><i class="fa-solid fa-circle"></i> CSS3 Flexbox & Grid Matrix</div>
+                    <div class="skill-item-row"><i class="fa-solid fa-circle"></i> Modern EcmaScript JS</div>
+                </div>
+            </div>
+
+            <div class="card-3d card-tilt">
+                <div class="card-icon"><i class="fa-brands fa-java"></i></div>
+                <h3>Java Developer & Backend</h3>
+                <p>Building scalable request logic architectures, micro-components, and programmatic data management systems.</p>
+                <div class="skill-list-inline">
+                    <div class="skill-item-row"><i class="fa-solid fa-circle"></i> Core Java & OOPs Concepts</div>
+                    <div class="skill-item-row"><i class="fa-solid fa-circle"></i> Java Servlets Architecture</div>
+                    <div class="skill-item-row"><i class="fa-solid fa-circle"></i> Request Pipelines & Validation</div>
+                </div>
+            </div>
+
+            <div class="card-3d card-tilt">
+                <div class="card-icon"><i class="fa-solid fa-layer-group"></i></div>
+                <h3>Databases & Frameworks</h3>
+                <p>Managing data lifecycles, structured access indexing pipelines, and multi-platform mobile application structures.</p>
+                <div class="skill-list-inline">
+                    <div class="skill-item-row"><i class="fa-solid fa-circle"></i> SQL Query Refinements</div>
+                    <div class="skill-item-row"><i class="fa-solid fa-circle"></i> Flutter & Dart Mobile Kits</div>
+                    <div class="skill-item-row"><i class="fa-solid fa-circle"></i> Git Versioning Controls</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Production Project Showcase Grid Panel Sections -->
+    <section id="projects">
+        <div class="section-header">
+            <span class="section-tag">03 / Deployments</span>
+            <h2 class="section-title">Featured Engineering Projects</h2>
+        </div>
+        <div class="interactive-grid">
+            <div class="card-3d card-tilt">
+                <div class="card-icon"><i class="fa-solid fa-school"></i></div>
+                <h3>School Management System</h3>
+                <p>Designed a functional web environment handling records, multi-role portal authorization pathways, and automated dashboard aggregations.</p>
+                <div class="project-badge-row">
+                    <span class="badge">Java Servlets</span>
+                    <span class="badge">SQL Core</span>
+                    <span class="badge">CSS Variables</span>
+                </div>
+            </div>
+
+            <div class="card-3d card-tilt">
+                <div class="card-icon"><i class="fa-solid fa-robot"></i></div>
+                <h3>AI Resume Builder Application</h3>
+                <p>Engineered a smooth, cross-platform mobile engine configuration allowing dynamic data structure parsing and layouts rendering.</p>
+                <div class="project-badge-row">
+                    <span class="badge">Flutter App</span>
+                    <span class="badge">Dart Core</span>
+                    <span class="badge">UI Engine</span>
+                </div>
+            </div>
+
+            <div class="card-3d card-tilt">
+                <div class="card-icon"><i class="fa-solid fa-utensils"></i></div>
+                <h3>Restaurant Food Delivery System</h3>
+                <p>Programmed an intuitive presentation matrix featuring dynamic product selection logic, continuous tracking state updates, and micro-interactions.</p>
+                <div class="project-badge-row">
+                    <span class="badge">JavaScript</span>
+                    <span class="badge">HTML5 Spec</span>
+                    <span class="badge">Modern Flex</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Panel Block Section -->
+    <section id="contact">
+        <div class="contact-panel">
+            <span class="section-tag" style="justify-content: center;">04 / Network</span>
+            <h3>Let's Forge the Next Digital Solution</h3>
+            <p>Open for technical collaboration projects, structural development discussions, or core engineering exploration paths.</p>
+            
+            <div class="social-matrix">
+                <!-- DUMMY LINK HOOKS: Swap out these values with your actual info tags -->
+                <a href="https://www.instagram.com/m_a_n_s_h_u__0/" class="social-icon-btn"><i class="fa-solid fa-envelope"></i></a>
+                <a href="https://github.com/Himanshukumar221" target="_blank" class="social-icon-btn"><i class="fa-brands fa-github"></i></a>
+                <a href="https://www.linkedin.com/in/himanshu-kumar-7ba11032b?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" class="social-icon-btn"><i class="fa-brands fa-linkedin-in"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Himanshu Kumar. Built with optimized structural layers.</p>
+    </footer>
+
+    <!-- Interactive Scripts Engines Execution Setup Blocks -->
+    <script>
+        // 1. Text Typing Simulator Script Control Engine
+        const words = ["Java Developer.", "Computer Science Student.", "Full-Stack Developer."];
+        let i = 0, timer;
+
+        function typingEffect() {
+            let word = words[i].split("");
+            var loopTyping = function() {
+                if (word.length > 0) {
+                    document.getElementById('typed-text').innerHTML += word.shift();
+                } else {
+                    setTimeout(deletingEffect, 2000);
+                    return false;
+                }
+                timer = setTimeout(loopTyping, 100);
+            };
+            loopTyping();
+        }
+
+        function deletingEffect() {
+            let word = words[i].split("");
+            let loopDeleting = function() {
+                if (word.length > 0) {
+                    word.pop();
+                    document.getElementById('typed-text').innerHTML = word.join("");
+                } else {
+                    i = (words.length > i + 1) ? i + 1 : 0;
+                    setTimeout(typingEffect, 500);
+                    return false;
+                }
+                timer = setTimeout(loopDeleting, 60);
+            };
+            loopDeleting();
+        }
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            typingEffect();
+            init3dParallax();
+            initScrollTracking();
+        });
+
+        // 2. High-Performance Card Tilt Calculation Matrix Engine
+        function init3dParallax() {
+            const elements = document.querySelectorAll('.card-tilt, .photo-wrapper');
+            
+            elements.forEach(el => {
+                el.addEventListener('mousemove', (e) => {
+                    const rect = el.getBoundingClientRect();
+                    const x = e.clientX - rect.left - (rect.width/2);
+                    const y = e.clientY - rect.top - (rect.height/2);
+                    
+                    const tiltX = (y / (rect.height/2)) * -12;
+                    const tiltY = (x / (rect.width/2)) * 12;
+                    
+                    el.style.transform = `rotateX(${tiltX}deg) rotateY(${tiltY}deg)`;
+                });
+                
+                el.addEventListener('mouseleave', () => {
+                    el.style.transform = 'rotateX(0deg) rotateY(0deg)';
+                });
+            });
+        }
+
+        // 3. Navigation Link Focus Highlight Syncer Logic Engine
+        function initScrollTracking() {
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('nav a');
+
+            window.addEventListener('scroll', () => {
+                let current = '';
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    if (window.scrollY >= (sectionTop - 250)) {
+                        current = section.getAttribute('id');
+                    }
+                });
+
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href') === `#${current}`) {
+                        link.classList.add('active');
+                    }
+                });
+            });
+        }
+
+        // 4. Background Active Ambient Star Particles Engine Canvas System
+        const canvas = document.getElementById('bg-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 1.5 + 0.5;
+                this.speedX = Math.random() * 0.4 - 0.2;
+                this.speedY = Math.random() * 0.4 - 0.2;
+                this.alpha = Math.random() * 0.5 + 0.2;
+            }
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                if (this.x < 0 || this.x > canvas.width) this.speedX *= -1;
+                if (this.y < 0 || this.y > canvas.height) this.speedY *= -1;
+            }
+            draw() {
+                ctx.fillStyle = `rgba(6, 182, 212, ${this.alpha})`;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        function initParticles() {
+            particles = [];
+            for(let i=0; i<65; i++) {
+                particles.push(new Particle());
+            }
+        }
+        initParticles();
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+            requestAnimationFrame(animateParticles);
+        }
+        animateParticles();
+    </script>
+</body>
+</html>
